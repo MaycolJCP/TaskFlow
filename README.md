@@ -55,3 +55,13 @@ GET /tasks/:id    consultar detalle
 POST /tasks       crear tarea
 PATCH /tasks/:id  actualizar tarea
 DELETE /tasks/:id eliminar tarea
+
+
+
+## API de tareas
+
+**URL exacta:** `https://jsonplaceholder.typicode.com/todos`
+**Parámetro `userId`:** Se consulta filtrando por `userId` (valor configurado en `TaskApiService`: `2`).
+**Campos que llegan de la API:** `userId`, `id`, `title` y `completed` (este último se asigna a `isCompleted` en `Task.fromJson`).
+**Valores por defecto en TaskFlow:** Como la API no devuelve descripción ni prioridad, `Task.fromJson` asigna `'Sin descripción (API)'` a `description` y `'Sin prioridad (API)'` a `priority`.
+**Cambio de estado local:** Marcar o desmarcar una tarea como completada actualiza únicamente el estado en memoria de la aplicación durante la sesión actual; no se guarda en la API remota y se restablece al recargar o reiniciar la app.
