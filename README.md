@@ -65,3 +65,11 @@ DELETE /tasks/:id eliminar tarea
 **Campos que llegan de la API:** `userId`, `id`, `title` y `completed` (este último se asigna a `isCompleted` en `Task.fromJson`).
 **Valores por defecto en TaskFlow:** Como la API no devuelve descripción ni prioridad, `Task.fromJson` asigna `'Sin descripción (API)'` a `description` y `'Sin prioridad (API)'` a `priority`.
 **Cambio de estado local:** Marcar o desmarcar una tarea como completada actualiza únicamente el estado en memoria de la aplicación durante la sesión actual; no se guarda en la API remota y se restablece al recargar o reiniciar la app.
+
+
+## Estados de carga y error
+
+- **Carga:** Se muestra un `CircularProgressIndicator` mientras `TasksViewModel.loadTasks()` consulta el repositorio de forma asíncrona (`isLoading = true`).
+- **Éxito:** Con conexión a internet y `userId = 2` en `TaskApiService`, se muestran las tareas obtenidas de la API y al tocar una tarjeta se navega a su detalle (`/task/:id`). También se puede refrescar con el botón de la barra o deslizando hacia abajo (`RefreshIndicator`).
+- **Vacío:** Se provocó cambiando temporalmente `userId` a `9999` en `TaskApiService` y reiniciando la app; al recibir una lista vacía sin error (`isEmpty`), se muestra el mensaje de lista sin tareas y el botón **Actualizar** (luego se restauró `userId = 2`).
+- **Error y reintento:** Se provocó desactivando la conexión a internet y pulsando **Actualizar** o deslizando para refrescar; al fallar la petición, se muestra el mensaje de error y el botón **Reintentar**. Al volver a activar el internet y pulsar **Reintentar** (`context.read<TasksViewModel>().loadTasks()`), la lista se recupera sin reiniciar la aplicación.
