@@ -73,3 +73,9 @@ DELETE /tasks/:id eliminar tarea
 - **Éxito:** Con conexión a internet y `userId = 2` en `TaskApiService`, se muestran las tareas obtenidas de la API y al tocar una tarjeta se navega a su detalle (`/task/:id`). También se puede refrescar con el botón de la barra o deslizando hacia abajo (`RefreshIndicator`).
 - **Vacío:** Se provocó cambiando temporalmente `userId` a `9999` en `TaskApiService` y reiniciando la app; al recibir una lista vacía sin error (`isEmpty`), se muestra el mensaje de lista sin tareas y el botón **Actualizar** (luego se restauró `userId = 2`).
 - **Error y reintento:** Se provocó desactivando la conexión a internet y pulsando **Actualizar** o deslizando para refrescar; al fallar la petición, se muestra el mensaje de error y el botón **Reintentar**. Al volver a activar el internet y pulsar **Reintentar** (`context.read<TasksViewModel>().loadTasks()`), la lista se recupera sin reiniciar la aplicación.
+
+
+## Persistencia local de preferencias (Sesión 13)
+
+- El nombre mostrado del usuario se almacena localmente en el dispositivo mediante `SharedPreferencesAsync` (paquete `shared_preferences`) utilizando la clave `user_name` (con valor inicial `'Estudiante'` cuando aún no existe un valor guardado).
+- **Nota de seguridad:** esta funcionalidad corresponde únicamente a una **preferencia local no sensible** para personalizar la interfaz; **no representa una sesión autenticada ni almacena credenciales o tokens de acceso**.
