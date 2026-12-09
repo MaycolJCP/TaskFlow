@@ -79,3 +79,9 @@ DELETE /tasks/:id eliminar tarea
 
 - El nombre mostrado del usuario se almacena localmente en el dispositivo mediante `SharedPreferencesAsync` (paquete `shared_preferences`) utilizando la clave `user_name` (con valor inicial `'Estudiante'` cuando aún no existe un valor guardado).
 - **Nota de seguridad:** esta funcionalidad corresponde únicamente a una **preferencia local no sensible** para personalizar la interfaz; **no representa una sesión autenticada ni almacena credenciales o tokens de acceso**.
+
+
+## Búsqueda, filtrado y accesibilidad (Sesión 14)
+
+- `TasksViewModel` expone `query`, `onlyPending`, `visibleTasks`, `setQuery`, `setOnlyPending` y `clearFilters` calculando la lista filtrada desde la lista original sin mutar los datos del repositorio.
+- `TaskSearchControls` encapsula el campo de búsqueda, el interruptor **Solo pendientes** y la acción **Limpiar filtros** conservando el foco y el estado del controlador de texto.
